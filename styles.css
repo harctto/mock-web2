@@ -1,0 +1,118 @@
+/* WEB2 — Playful bright design tokens */
+:root {
+  --bg: #FFF6F0;
+  --bg-2: #FFEBE0;
+  --bg-3: #FFE0CF;
+  --card: #FFFFFF;
+  --card-soft: #FBF5FF;
+
+  --ink: #1A1230;
+  --ink-2: #4B3A66;
+  --ink-3: #8B7BA8;
+  --ink-4: #BFB5D1;
+  --line: rgba(26,18,48,0.08);
+  --line-strong: rgba(26,18,48,0.14);
+
+  --primary: #FF4F8A;
+  --primary-2: #FF8A4D;
+  --primary-grad: linear-gradient(135deg, #FF4F8A 0%, #FF8A4D 100%);
+  --primary-grad-soft: linear-gradient(135deg, #FFE3EE 0%, #FFE3D5 100%);
+
+  --purple: #7A5BFF;
+  --purple-grad: linear-gradient(135deg, #7A5BFF 0%, #B14BFF 100%);
+  --mint: #1FC79B;
+  --mint-grad: linear-gradient(135deg, #1FC79B 0%, #5BE0B5 100%);
+  --yellow: #FFC83F;
+  --yellow-grad: linear-gradient(135deg, #FFC83F 0%, #FFA53D 100%);
+  --cyan: #2DB8FF;
+  --cyan-grad: linear-gradient(135deg, #2DB8FF 0%, #7A5BFF 100%);
+  --red: #FF4F4F;
+
+  --shadow-sm: 0 2px 8px rgba(80, 40, 80, 0.06);
+  --shadow-md: 0 8px 24px rgba(80, 40, 80, 0.10);
+  --shadow-lg: 0 16px 40px rgba(80, 40, 80, 0.14);
+  --shadow-pink: 0 10px 24px rgba(255, 79, 138, 0.32);
+  --shadow-purple: 0 10px 24px rgba(122, 91, 255, 0.30);
+
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-full: 999px;
+
+  --font: 'Plus Jakarta Sans', -apple-system, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  background: #F0EAE4;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; padding: 0; color: inherit; }
+input, textarea { font-family: inherit; outline: none; border: none; background: none; color: inherit; }
+
+/* hide scrollbars in screens */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* page transitions */
+.screen-enter { animation: screenIn 240ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 220ms ease-out; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.pop { animation: pop 180ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes pop {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.bob { animation: bob 3s ease-in-out infinite; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.float-slow { animation: floatSlow 6s ease-in-out infinite; }
+@keyframes floatSlow {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(6px, -8px); }
+  66% { transform: translate(-4px, 4px); }
+}
+
+.shimmer {
+  background: linear-gradient(110deg, rgba(255,255,255,0) 25%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* utility */
+.btn-press { transition: transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.btn-press:active { transform: scale(0.96); }
+
+.tap-row { transition: background 120ms; cursor: pointer; }
+.tap-row:active { background: rgba(0,0,0,0.04); }
+
+/* status bar safe spacer for screens that don't use the iOS frame nav */
+.status-pad { height: 60px; }
+
+/* hide host nav arrows on small frames if needed */
